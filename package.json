@@ -1,22 +1,42 @@
 {
   "name": "koishi-plugin-removebg-pro",
-  "description": "removebg",
-  "version": "0.0.1",
+  "description": "一个基于 remove.bg API 的 Koishi 插件，用于移除图片背景。",
+  "version": "0.1.0",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "files": [
     "lib",
     "dist"
   ],
+  "author": "WhiteBr1ck",
   "license": "MIT",
-  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WhiteBr1ck/koishi-plugin-removebg-pro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/WhiteBr1ck/koishi-plugin-removebg-pro/issues"
+  },
+  "homepage": "https://github.com/WhiteBr1ck/koishi-plugin-removebg-pro#readme",
   "keywords": [
-    "chatbot",
     "koishi",
-    "plugin"
+    "plugin",
+    "remove.bg",
+    "image",
+    "background",
+    "抠图"
   ],
-  "devDependencies": {},
   "peerDependencies": {
     "koishi": "^4.18.7"
+  },
+  "koishi": {
+    "description": {
+      "zh": "基于 remove.bg API 的 AI 抠图插件，支持丰富的配置项。"
+    },
+    "service": {
+      "required": [
+        "http"
+      ]
+    }
   }
 }
