@@ -1,7 +1,7 @@
 {
   "name": "koishi-plugin-removebg-pro",
   "description": "一个基于 remove.bg API 的 Koishi 插件，用于移除图片背景。",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "files": [
