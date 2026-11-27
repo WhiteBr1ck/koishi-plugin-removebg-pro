@@ -6,9 +6,12 @@ export const inject = ['http']
 
 const logger = new Logger(name)
 
+export const DEFAULT_API_URL = 'https://api.remove.bg/v1.0/removebg'
+
 export interface Config {
   apiKey: string
-  commandName:string
+  apiUrl: string
+  commandName: string
   api: {
     format: 'auto' | 'png' | 'jpg' | 'webp' | 'zip'
     size: 'auto' | 'preview' | 'full' | '50MP'
@@ -20,7 +23,8 @@ export interface Config {
 }
 
 export const Config: Schema<Config> = Schema.object({
-  apiKey: Schema.string().role('secret').description('你的 remove.bg API Key。请前往 remove.bg 官网申请。').required(),
+  apiKey: Schema.string().role('secret').description('抠图服务的 API Key（支持 remove.bg 及兼容其 API 协议的第三方服务）。').required(),
+  apiUrl: Schema.string().role('link').description('API 接口地址。默认使用 remove.bg 官方地址，也可修改为其他兼容 remove.bg `/v1.0/removebg` 协议的服务地址。').default(DEFAULT_API_URL),
   commandName: Schema.string().description('触发抠图功能的指令名称。').default('removebg'),
   api: Schema.object({
     format: Schema.union(['auto', 'png', 'jpg', 'webp', 'zip']).description("输出格式。'auto' (默认) 会根据结果是否包含透明区域自动选择 PNG 或 JPG。").default('auto'),
@@ -48,6 +52,16 @@ export function apply(ctx: Context, config: Config) {
     .action(async ({ session, options }) => {
       if (!config.apiKey) {
         return '插件未配置 API Key，请联系管理员。'
+      }
+
+      const apiUrl = config.apiUrl?.trim() || DEFAULT_API_URL
+      try {
+        const parsedUrl = new URL(apiUrl)
+        if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+          return 'API 接口地址必须以 http:// 或 https:// 开头，请检查插件配置。'
+        }
+      } catch {
+        return 'API 接口地址格式不正确，请检查插件配置。'
       }
 
       let imageUrl: string | undefined
@@ -78,7 +92,7 @@ export function apply(ctx: Context, config: Config) {
         }
         
         const response = await ctx.http.post(
-          'https://api.remove.bg/v1.0/removebg',
+          apiUrl,
           formData,
           { headers: { 'X-Api-Key': config.apiKey }, responseType: 'arraybuffer' }
         )
@@ -94,7 +108,7 @@ export function apply(ctx: Context, config: Config) {
         return h.image(response, mimeType)
 
       } catch (error) {
-        logger.error('调用 remove.bg API 时出错：', error)
+        logger.error(`调用抠图 API (${apiUrl}) 时出错：`, error)
         if (error.response) {
             const status = error.response.status
             if (status === 403) return 'API Key 不正确或已失效。'

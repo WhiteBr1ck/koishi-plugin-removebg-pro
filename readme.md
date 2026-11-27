@@ -3,7 +3,7 @@
 [![NPM version](https://img.shields.io/npm/v/koishi-plugin-removebg-pro?color=blue)](https://www.npmjs.com/package/koishi-plugin-removebg-pro)
 [![NPM license](https://img.shields.io/npm/l/koishi-plugin-removebg-pro)](https://github.com/WhiteBr1ck/koishi-plugin-removebg-pro/blob/main/LICENSE)
 
-调用 [remove.bg](https://www.remove.bg/) 的 API 来移除图片背景。支持丰富的配置项和灵活的指令调用。
+调用 [remove.bg](https://www.remove.bg/) 或兼容其 `/v1.0/removebg` 协议的 API 来移除图片背景。支持丰富的配置项、自定义 API 地址和灵活的指令调用。
 
 ## 📦 安装
 
@@ -13,7 +13,8 @@
 
 安装完成后，请在 Koishi 控制台的插件配置页面进行设置。
 
-- **apiKey**: (必需) 您的 remove.bg API 密钥。
+- **apiKey**: (必需) 您的抠图服务 API 密钥。
+- **apiUrl**: (可选) API 接口地址，默认为 `https://api.remove.bg/v1.0/removebg`。由于 remove.bg 自助 API 计划于 2026 年 12 月 1 日停止服务，您可以将其修改为任何兼容 remove.bg `/v1.0/removebg` 协议的第三方服务地址。
 - **commandName**: (可选) 触发插件的指令名称，默认为 `removebg`。
 - **API 参数配置**:
   - 在此区域内，您可以预设图片处理的默认参数，如输出格式、图片尺寸、默认背景色等。所有配置项均有详细说明。
